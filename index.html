@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GhostCall - Agent Collaboration Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="logo-wrap">
+        <div class="logo-mark" aria-hidden="true"></div>
+        <div class="brand">
+          <h1>GhostCall</h1>
+          <p data-i18n="subtitle">安静而智能的 Agent 协作系统</p>
+        </div>
+      </div>
+      <nav class="nav-controls" aria-label="Controls">
+        <button id="lang-toggle" class="toggle-btn" type="button">EN / 中文</button>
+        <button id="theme-toggle" class="toggle-btn" type="button">🌙 / 🌞</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="panel market-panel">
+        <div class="panel-head">
+          <h2 data-i18n="market_title">Agent Market</h2>
+          <p data-i18n="market_desc">浏览并选择可调用的 Agent</p>
+        </div>
+        <div id="agent-list" class="agent-list"></div>
+      </section>
+
+      <section class="panel profile-panel">
+        <div class="panel-head">
+          <h2 data-i18n="profile_title">Agent Profile</h2>
+          <p data-i18n="profile_desc">以能力画像方式查看 Agent 细节</p>
+        </div>
+        <div id="agent-profile" class="agent-profile"></div>
+      </section>
+
+      <section class="panel workflow-panel">
+        <div class="panel-head">
+          <h2 data-i18n="workflow_title">Workflow Builder</h2>
+          <p data-i18n="workflow_desc">按顺序编排 Agent 协作链路</p>
+        </div>
+        <label class="input-wrap">
+          <span data-i18n="task_input_label">任务输入</span>
+          <input id="task-input" type="text" value="AI趋势" placeholder="输入你的任务，例如：AI趋势" />
+        </label>
+        <div id="workflow-chain" class="workflow-chain"></div>
+        <ol id="workflow-list" class="workflow-list"></ol>
+        <div class="actions">
+          <button id="run-task-btn" class="btn btn-primary" data-i18n="run_task">Run Task</button>
+          <button id="reset-workflow-btn" class="btn btn-ghost" data-i18n="reset_workflow">Reset Workflow</button>
+        </div>
+      </section>
+
+      <section class="panel execution-panel">
+        <div class="panel-head">
+          <h2 data-i18n="execution_title">Task Execution</h2>
+          <p data-i18n="execution_desc">逐步展示执行过程与结果产出</p>
+        </div>
+        <div id="execution-log" class="execution-log"></div>
+        <pre id="execution-output" class="execution-output"></pre>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <h2 data-i18n="history_title">History</h2>
+          <p data-i18n="history_desc">每一次任务都会被记录为履历节点</p>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <template id="history-item-template">
+      <li class="history-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="history-main"></div>
+        <div class="history-meta"></div>
+        <div class="history-rating"></div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

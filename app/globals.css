@@ -1,0 +1,116 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  --duration: 200ms;
+}
+
+html[data-theme="light"] {
+  --bg: #f4f1e8;
+  --panel: #fbf8ef;
+  --line: #d5cfc2;
+  --text: #22201c;
+  --muted: #59564e;
+  --red: #b65b4e;
+  --blue: #5b7393;
+  --olive: #727b54;
+  --ok: #4c6e49;
+  --fail: #a25147;
+}
+
+html[data-theme="dark"] {
+  --bg: #101216;
+  --panel: #15191d;
+  --line: #31363f;
+  --text: #e8e3d8;
+  --muted: #b8b0a0;
+  --red: #cc7466;
+  --blue: #8498ba;
+  --olive: #99a275;
+  --ok: #93aa83;
+  --fail: #cc8075;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color var(--duration) ease, color var(--duration) ease;
+  font-family: "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+html[data-lang="zh"] body {
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: border-color var(--duration) ease, background-color var(--duration) ease;
+}
+
+.subtle {
+  color: var(--muted);
+}
+
+.badge {
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.accent-blue {
+  color: var(--blue);
+}
+
+.accent-olive {
+  color: var(--olive);
+}
+
+.btn {
+  border: 1px solid var(--line);
+  transition: all var(--duration) ease;
+}
+
+.btn:hover {
+  border-color: var(--blue);
+}
+
+.timeline {
+  border-left: 1px solid var(--line);
+}
+
+.timeline-dot {
+  background: var(--blue);
+}
+
+.status-success {
+  color: var(--ok);
+}
+
+.status-fail {
+  color: var(--fail);
+}
+
+.dot-loader::after {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  text-align: left;
+  animation: dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+  100% { content: ""; }
+}
